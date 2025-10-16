@@ -2,29 +2,27 @@
 @import 'tailwindcss';
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
 
+/* index.css */
+@import 'tailwindcss';
+
 :root {
   /* Light theme - OKLCH */
-  --lightPrimary: oklch(0.986 0 0); /* Almost white */
-  --lightPrimary-lightshade: oklch(0.96 0 0); /* Very light gray */
-  --lightPrimary-darkshade: oklch(0.92 0 0); /* Light gray */
-
-  /* Additional shades for better hierarchy */
-  --light-border: oklch(0.87 0 0); /* Border color */
-  --light-text-secondary: oklch(0.55 0 0); /* Secondary text */
-  --light-text-primary: oklch(0.25 0 0); /* Primary text */
+  --lightPrimary: oklch(0.986 0 0);
+  --lightPrimary-lightshade: oklch(0.96 0 0);
+  --lightPrimary-darkshade: oklch(0.92 0 0);
+  --light-border: oklch(0.87 0 0);
+  --light-text-secondary: oklch(0.55 0 0);
+  --light-text-primary: oklch(0.25 0 0);
 }
 
 .dark {
   /* Dark theme - OKLCH */
-  --darkPrimary: oklch(0.2 0 0); /* Dark gray */
-  --darkPrimary-lightshade: oklch(0.25 0 0); /* Medium dark gray */
-  --darkPrimary-darkshade: oklch(0.15 0 0); /* Very dark gray */
-
-  /* Additional shades for better hierarchy */
-  --dark-border: oklch(0.35 0 0); /* Border color */
-  --dark-text-secondary: oklch(0.75 0 0); /* Secondary text */
-  --dark-text-primary: oklch(0.95 0 0); /* Primary text */
-
+  --darkPrimary: oklch(0.2 0 0);
+  --darkPrimary-lightshade: oklch(0.25 0 0);
+  --darkPrimary-darkshade: oklch(0.15 0 0);
+  --dark-border: oklch(0.35 0 0);
+  --dark-text-secondary: oklch(0.75 0 0);
+  --dark-text-primary: oklch(0.95 0 0);
   color-scheme: dark;
 }
 
@@ -48,6 +46,14 @@
   border-color: var(--light-border);
 }
 
+/* Add hover variants */
+.hover\:bg-primary-light:hover {
+  background-color: var(--lightPrimary-lightshade);
+}
+.hover\:bg-primary-dark:hover {
+  background-color: var(--lightPrimary-darkshade);
+}
+
 .dark .bg-primary {
   background-color: var(--darkPrimary);
 }
@@ -65,6 +71,14 @@
 }
 .dark .border-primary {
   border-color: var(--dark-border);
+}
+
+/* Add dark mode hover variants */
+.dark .hover\:bg-primary-light:hover {
+  background-color: var(--darkPrimary-lightshade);
+}
+.dark .hover\:bg-primary-dark:hover {
+  background-color: var(--darkPrimary-darkshade);
 }
 
 @theme {

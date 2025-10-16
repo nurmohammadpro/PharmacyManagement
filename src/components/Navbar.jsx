@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Input from './Input';
 import Button from './Button';
 import SearchItem from './SearchItem';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(true);
@@ -22,10 +23,10 @@ const Navbar = () => {
 
   return (
     <div className='absolute top-0 left-0 w-full h-16 flex items-center justify-between p-4 border-primary z-100'>
-      <div className='flex items-center gap-2 cursor-pointer '>
+      <Link to='/' className='flex items-center gap-2 cursor-pointer '>
         <BriefcaseMedical className='text-primary' size={24} />
         <p className='font-semibold text-primary'>Pharmacy Management</p>
-      </div>
+      </Link>
       {isLoggedIn && (
         <div className='flex flex-1 px-4 items-center justify-between gap-4'>
           <SearchItem />
