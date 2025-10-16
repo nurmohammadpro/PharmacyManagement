@@ -1,42 +1,72 @@
 /* index.css */
-@import "tailwindcss";
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
 
 :root {
   /* Light theme - OKLCH */
-  --lightPrimary: oklch(0.986 0 0);        /* Almost white */
-  --lightPrimary-lightshade: oklch(0.96 0 0);   /* Very light gray */
-  --lightPrimary-darkshade: oklch(0.92 0 0);    /* Light gray */
+  --lightPrimary: oklch(0.986 0 0); /* Almost white */
+  --lightPrimary-lightshade: oklch(0.96 0 0); /* Very light gray */
+  --lightPrimary-darkshade: oklch(0.92 0 0); /* Light gray */
 
   /* Additional shades for better hierarchy */
-  --light-border: oklch(0.87 0 0);         /* Border color */
+  --light-border: oklch(0.87 0 0); /* Border color */
   --light-text-secondary: oklch(0.55 0 0); /* Secondary text */
-  --light-text-primary: oklch(0.25 0 0);   /* Primary text */
+  --light-text-primary: oklch(0.25 0 0); /* Primary text */
 }
 
 .dark {
   /* Dark theme - OKLCH */
-  --darkPrimary: oklch(0.20 0 0);          /* Dark gray */
-  --darkPrimary-lightshade: oklch(0.25 0 0);    /* Medium dark gray */
-  --darkPrimary-darkshade: oklch(0.15 0 0);     /* Very dark gray */
+  --darkPrimary: oklch(0.2 0 0); /* Dark gray */
+  --darkPrimary-lightshade: oklch(0.25 0 0); /* Medium dark gray */
+  --darkPrimary-darkshade: oklch(0.15 0 0); /* Very dark gray */
 
   /* Additional shades for better hierarchy */
-  --dark-border: oklch(0.35 0 0);          /* Border color */
-  --dark-text-secondary: oklch(0.75 0 0);  /* Secondary text */
-  --dark-text-primary: oklch(0.95 0 0);    /* Primary text */
+  --dark-border: oklch(0.35 0 0); /* Border color */
+  --dark-text-secondary: oklch(0.75 0 0); /* Secondary text */
+  --dark-text-primary: oklch(0.95 0 0); /* Primary text */
+
   color-scheme: dark;
 }
 
 /* Utility classes */
-.bg-primary { background-color: var(--lightPrimary); }
-.bg-primary-light { background-color: var(--lightPrimary-lightshade); }
-.bg-primary-dark { background-color: var(--lightPrimary-darkshade); }
-.text-primary { color: var(--light-text-primary); }
-.text-secondary { color: var(--light-text-secondary); }
-.border-primary { border-color: var(--light-border); }
+.bg-primary {
+  background-color: var(--lightPrimary);
+}
+.bg-primary-light {
+  background-color: var(--lightPrimary-lightshade);
+}
+.bg-primary-dark {
+  background-color: var(--lightPrimary-darkshade);
+}
+.text-primary {
+  color: var(--light-text-primary);
+}
+.text-secondary {
+  color: var(--light-text-secondary);
+}
+.border-primary {
+  border-color: var(--light-border);
+}
 
-.dark .bg-primary { background-color: var(--darkPrimary); }
-.dark .bg-primary-light { background-color: var(--darkPrimary-lightshade); }
-.dark .bg-primary-dark { background-color: var(--darkPrimary-darkshade); }
-.dark .text-primary { color: var(--dark-text-primary); }
-.dark .text-secondary { color: var(--dark-text-secondary); }
-.dark .border-primary { border-color: var(--dark-border); }
+.dark .bg-primary {
+  background-color: var(--darkPrimary);
+}
+.dark .bg-primary-light {
+  background-color: var(--darkPrimary-lightshade);
+}
+.dark .bg-primary-dark {
+  background-color: var(--darkPrimary-darkshade);
+}
+.dark .text-primary {
+  color: var(--dark-text-primary);
+}
+.dark .text-secondary {
+  color: var(--dark-text-secondary);
+}
+.dark .border-primary {
+  border-color: var(--dark-border);
+}
+
+@theme {
+  --font-body: 'Inter', sans-serif;
+}

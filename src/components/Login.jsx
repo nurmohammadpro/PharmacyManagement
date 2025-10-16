@@ -23,12 +23,12 @@ const Login = () => {
 
   return (
     <div className='flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8'>
-      <div className='w-full max-w-md p-8 space-y-8 bg-primary border-primary border rounded-xl shadow-sm'>
+      <div className='w-full max-w-md p-8 space-y-8 bg-primary border-primary border rounded-md shadow-sm dark:shadow-sm dark:border-primary'>
         <div className='text-center'>
           <h2 className='text-2xl text-primary mb-2'>
             <span className='text-amber-600'>Welcome Back</span>
             <br />
-            <span className='text-sm'>to the</span>
+            <span className='text-sm text-secondary'>to the</span>
             <br />
             <span className='text-green-600 font-semibold'>Parmacy Management System</span>
           </h2>

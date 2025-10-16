@@ -28,7 +28,7 @@ const Input = ({
         required={required}
         aria-invalid={!!error}
         aria-describedby={error ? `${label}-error` : undefined}
-        className={`w-full border border-primary outline-none rounded-md p-2 hover:bg-primary-light focus:border-[var(--light-text-secondary)] focus:ring-2 focus:ring-primary-light transition-colors duration-200 bg-primary text-primary
+        className={`w-full border border-primary bg-primary outline-none rounded-md p-2 hover:bg-primary-light focus:border-[var(--light-text-secondary)] focus:ring-2 focus:ring-primary-light transition-colors duration-200 text-primary text-sm font-light
           ${
             error
               ? 'border-red-500 bg-red-50 text-red-900'
