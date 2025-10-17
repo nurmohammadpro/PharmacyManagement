@@ -10,7 +10,7 @@ export const useAuth = () => {
   return context;
 };
 
-export const AuthProvider = () => {
+export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -42,47 +42,42 @@ export const AuthProvider = () => {
     const token = localStorage.getItem('authToken');
     const userData = localStorage.getItem('userData');
 
-    if (token ** userData) {
+    if (token && userData) {
       setIsAuthenticated(true);
       setUser(JSON.parse(userData));
     }
     setLoading(false);
   }, []);
 
-  const login = (email, passsword) => {
-    const user = validUsers.find(u => u.email === email && u.password === passsword);
+  const login = (email, password) => {
+    const matched = validUsers.find(u => u.email === email && u.password === password);
 
-    if (user) {
+    if (matched) {
       const token = btoa(`${email}:${Date.now()}`);
       localStorage.setItem('authToken', token);
-      localStorage.setItem('userData', JSON.stringify(user.userData));
+      localStorage.setItem('userData', JSON.stringify(matched.userData));
       setIsAuthenticated(true);
-      setUser(user.userData);
+      setUser(matched.userData);
       return { success: true };
     } else {
-      return {success: false, error: 'Invalid emai or password';
-      }
+      return { success: false, error: 'Invalid email or password' };
     }
   };
 
-  const Logout = () => {
+  const logout = () => {
     localStorage.removeItem('authToken');
-    localStorage.removeItem('userData')
-    setIsAuthenticated(false)
-    setUser(null)
-  }
+    localStorage.removeItem('userData');
+    setIsAuthenticated(false);
+    setUser(null);
+  };
 
   const value = {
     isAuthenticated,
     user,
     login,
-    Logout,
-    loading
-  }
+    logout,
+    loading,
+  };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  )
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

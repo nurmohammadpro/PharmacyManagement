@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import Input from './Input';
 import Button from './Button';
+import { Eye, EyeOff } from 'lucide-react';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
 
   const handleSubmit = e => {
     e.preventDefault();
@@ -43,15 +49,31 @@ const Login = () => {
             required
             disabled={isLoading}
           />
-          <Input
-            label='Password'
-            placeholder='Enter your password'
-            value={password}
-            type='password'
-            onChange={e => setPassword(e.target.value)}
-            required
-            disabled={isLoading}
-          />
+          <div className='relative'>
+            <Input
+              label='Password'
+              placeholder='Enter your password'
+              value={password}
+              type={showPassword ? 'text' : 'password'}
+              onChange={e => setPassword(e.target.value)}
+              required
+              disabled={isLoading}
+              className='relative'
+            />
+            {showPassword ? (
+              <EyeOff
+                className='absolute right-2 transition ease-in-out duration-200 top-9 text-secondary '
+                width={16}
+                onClick={toggleShowPassword}
+              />
+            ) : (
+              <Eye
+                className='absolute right-2 transition ease-in-out duration-200 top-9 text-secondary'
+                width={16}
+                onClick={toggleShowPassword}
+              />
+            )}
+          </div>
           <div className='w-full flex items-center justify-center'>
             <Button type='submit' disabled={isLoading} label='Login'>
               {isLoading ? 'Logging in...' : 'Login'}
